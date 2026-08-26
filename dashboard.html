@@ -1,16 +1,19 @@
+<!-- DevVault is a secure, local-first GitHub repository and code snippet manager. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DevVault | Dashboard</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><text y='203' font-size='224'>⚡</text></svg>">
+    <!-- Updated Favicon: Matches the Black & White Logo -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><rect width='256' height='256' rx='64' fill='%23f4f4f5'/><path d='M120,216S116.5,216,118.3,210.5L148,128H104A8,8,0,0,1,96.6,116.9L144,40S147.5,40,145.7,45.5L116,128H160A8,8,0,0,1,167.4,139.1L120,216Z' fill='%23000'/></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-[#000000] text-zinc-300 font-sans min-h-screen flex">
 
+    <!-- Left Sidebar -->
     <aside class="w-64 bg-[#09090b] border-r border-zinc-800 flex flex-col h-screen sticky top-0 shrink-0">
         <div class="p-6 flex items-center space-x-3 mb-2">
             <div class="w-8 h-8 rounded-lg bg-zinc-100 flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.15)]">
@@ -39,6 +42,20 @@
                 <span class="text-sm">Most Starred</span>
             </button>
 
+            <div class="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mb-2 mt-6 px-2">Curated Collections</div>
+            <button data-target="view-ai-ml" data-color="teal" data-icon="ph-brain" class="nav-btn w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 hover:bg-[#121214] rounded-lg transition-colors group">
+                <i class="ph ph-brain text-lg group-hover:text-teal-500 transition-colors"></i>
+                <span class="text-sm">AI & Machine Learning</span>
+            </button>
+            <button data-target="view-first-issues" data-color="rose" data-icon="ph-hand-heart" class="nav-btn w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 hover:bg-[#121214] rounded-lg transition-colors group">
+                <i class="ph ph-hand-heart text-lg group-hover:text-rose-500 transition-colors"></i>
+                <span class="text-sm">Good First Issues</span>
+            </button>
+            <button data-target="view-cli-tools" data-color="indigo" data-icon="ph-terminal" class="nav-btn w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 hover:bg-[#121214] rounded-lg transition-colors group">
+                <i class="ph ph-terminal text-lg group-hover:text-indigo-500 transition-colors"></i>
+                <span class="text-sm">Terminal & CLIs</span>
+            </button>
+
             <div class="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mb-2 mt-6 px-2">Explore Ecosystem</div>
             <button data-target="view-explore-langs" data-color="orange" data-icon="ph-code-block" class="nav-btn w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 hover:bg-[#121214] rounded-lg transition-colors group">
                 <i class="ph ph-code-block text-lg group-hover:text-orange-500 transition-colors"></i>
@@ -56,6 +73,7 @@
             </button>
         </nav>
 
+        <!-- Sidebar Footer -->
         <div class="p-4 border-t border-zinc-800 space-y-1 shrink-0 bg-[#09090b]">
             <button data-target="view-profile" data-color="violet" data-icon="ph-user" class="nav-btn w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 transition-colors text-sm group rounded-lg hover:bg-[#121214]">
                 <i class="ph ph-user text-lg group-hover:text-violet-400"></i>
@@ -72,6 +90,7 @@
         </div>
     </aside>
 
+    <!-- Main Content -->
     <main class="flex-1 p-8 md:p-12 h-screen overflow-y-auto relative z-10" id="main-scroll-area">
 
         <div class="max-w-5xl mx-auto mb-10">
@@ -87,6 +106,7 @@
 
         <div class="max-w-5xl mx-auto">
 
+            <!-- SAVED REPOS -->
             <section id="view-saved" class="dashboard-view hidden">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-xl font-bold text-zinc-100 flex items-center"><i class="ph-fill ph-bookmark-simple text-violet-500 mr-3 text-2xl"></i> Your Saved Repositories</h2>
@@ -97,6 +117,7 @@
                 <div id="saved-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
             </section>
 
+            <!-- MY REPOS -->
             <section id="view-my-repos" class="dashboard-view hidden">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-xl font-bold text-zinc-100 flex items-center"><i class="ph-fill ph-folder-user text-blue-500 mr-3 text-2xl"></i> My Repositories</h2>
@@ -108,6 +129,7 @@
                 <div id="my-repos-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
             </section>
 
+            <!-- TRENDING -->
             <section id="view-trending" class="dashboard-view hidden">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-xl font-bold text-zinc-100 flex items-center"><i class="ph-fill ph-trend-up text-emerald-500 mr-3 text-2xl"></i> Trending This Week</h2>
@@ -122,6 +144,7 @@
                 </div>
             </section>
 
+            <!-- MOST STARRED -->
             <section id="view-starred" class="dashboard-view hidden">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-xl font-bold text-zinc-100 flex items-center"><i class="ph-fill ph-star text-yellow-500 mr-3 text-2xl"></i> Global Most Starred</h2>
@@ -136,6 +159,52 @@
                 </div>
             </section>
 
+            <!-- CURATED: AI & ML -->
+            <section id="view-ai-ml" class="dashboard-view hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-zinc-100 flex items-center"><i class="ph-fill ph-brain text-teal-500 mr-3 text-2xl"></i> AI & Machine Learning</h2>
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xs text-zinc-500 font-mono fetched-time" id="time-ai-ml">-</span>
+                        <button class="refresh-btn p-2 bg-[#121214] border border-zinc-800 rounded-lg hover:text-white transition-colors" data-target="ai-ml"><i class="ph ph-arrows-clockwise"></i></button>
+                    </div>
+                </div>
+                <div id="ai-ml-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                <div class="flex justify-center mt-8 hidden load-more-wrapper" id="ai-ml-load-more-wrapper">
+                    <button class="load-more-btn px-6 py-2.5 bg-[#121214] border border-zinc-700 rounded-lg text-zinc-300 hover:text-white transition-colors text-sm font-medium" data-target="ai-ml">Load More AI Projects</button>
+                </div>
+            </section>
+
+            <!-- CURATED: FIRST ISSUES -->
+            <section id="view-first-issues" class="dashboard-view hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-zinc-100 flex items-center"><i class="ph-fill ph-hand-heart text-rose-500 mr-3 text-2xl"></i> Good First Issues</h2>
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xs text-zinc-500 font-mono fetched-time" id="time-first-issues">-</span>
+                        <button class="refresh-btn p-2 bg-[#121214] border border-zinc-800 rounded-lg hover:text-white transition-colors" data-target="first-issues"><i class="ph ph-arrows-clockwise"></i></button>
+                    </div>
+                </div>
+                <div id="first-issues-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                <div class="flex justify-center mt-8 hidden load-more-wrapper" id="first-issues-load-more-wrapper">
+                    <button class="load-more-btn px-6 py-2.5 bg-[#121214] border border-zinc-700 rounded-lg text-zinc-300 hover:text-white transition-colors text-sm font-medium" data-target="first-issues">Load More Projects</button>
+                </div>
+            </section>
+
+            <!-- CURATED: CLIs -->
+            <section id="view-cli-tools" class="dashboard-view hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-zinc-100 flex items-center"><i class="ph-fill ph-terminal text-indigo-500 mr-3 text-2xl"></i> Terminal & CLIs</h2>
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xs text-zinc-500 font-mono fetched-time" id="time-cli-tools">-</span>
+                        <button class="refresh-btn p-2 bg-[#121214] border border-zinc-800 rounded-lg hover:text-white transition-colors" data-target="cli-tools"><i class="ph ph-arrows-clockwise"></i></button>
+                    </div>
+                </div>
+                <div id="cli-tools-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                <div class="flex justify-center mt-8 hidden load-more-wrapper" id="cli-tools-load-more-wrapper">
+                    <button class="load-more-btn px-6 py-2.5 bg-[#121214] border border-zinc-700 rounded-lg text-zinc-300 hover:text-white transition-colors text-sm font-medium" data-target="cli-tools">Load More Tools</button>
+                </div>
+            </section>
+
+            <!-- EXPLORE LANGS -->
             <section id="view-explore-langs" class="dashboard-view hidden">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-xl font-bold text-zinc-100 flex items-center"><i class="ph-fill ph-code-block text-orange-500 mr-3 text-2xl"></i> Explore by Tech Stack</h2>
@@ -156,6 +225,7 @@
                 </div>
             </section>
 
+            <!-- APPS -->
             <section id="view-apps" class="dashboard-view hidden">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-xl font-bold text-zinc-100 flex items-center"><i class="ph-fill ph-device-mobile text-cyan-400 mr-3 text-2xl"></i> Top Open Source Apps</h2>
@@ -170,6 +240,7 @@
                 </div>
             </section>
 
+            <!-- WEBSITES -->
             <section id="view-websites" class="dashboard-view hidden">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-xl font-bold text-zinc-100 flex items-center"><i class="ph-fill ph-globe text-pink-400 mr-3 text-2xl"></i> Top Open Source Websites</h2>
@@ -184,6 +255,7 @@
                 </div>
             </section>
 
+            <!-- SEARCH RESULTS -->
             <section id="view-search" class="dashboard-view hidden">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-xl font-bold text-zinc-100 flex items-center"><i class="ph-fill ph-magnifying-glass text-zinc-100 mr-3 text-2xl"></i> Search: <span id="search-query-display" class="ml-2 text-zinc-400 font-mono"></span></h2>
@@ -198,6 +270,7 @@
                 </div>
             </section>
 
+            <!-- PROFILE -->
             <section id="view-profile" class="dashboard-view hidden">
                 <h2 class="text-xl font-bold text-zinc-100 flex items-center mb-6"><i class="ph-fill ph-user text-violet-500 mr-3 text-2xl"></i> User Profile</h2>
                 <div class="bg-[#09090b] border border-zinc-800 p-8 rounded-xl flex items-center space-x-6">
@@ -210,6 +283,7 @@
                 </div>
             </section>
 
+            <!-- SETTINGS -->
             <section id="view-settings" class="dashboard-view hidden">
                 <h2 class="text-xl font-bold text-zinc-100 flex items-center mb-6"><i class="ph-fill ph-gear text-zinc-100 mr-3 text-2xl"></i> System Settings</h2>
                 <div class="space-y-6">

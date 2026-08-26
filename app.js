@@ -2,21 +2,18 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- 1. State Management & Timers ---
     let savedRepos = JSON.parse(localStorage.getItem('devvault_saved_repos')) || [];
 
     let paginationState = {
-        search: { page: 1, query: '' },
-        trending: { page: 1 },
-        starred: { page: 1 },
+        search: { page: 1, query: '' }, trending: { page: 1 }, starred: { page: 1 },
         'explore-langs': { page: 1, query: 'language:python' },
-        apps: { page: 1 },
-        websites: { page: 1 },
-        'my-repos': { page: 1 }
+        apps: { page: 1 }, websites: { page: 1 }, 'my-repos': { page: 1 },
+        'ai-ml': { page: 1 }, 'first-issues': { page: 1 }, 'cli-tools': { page: 1 }
     };
 
-    let fetchTimers = {}; // Stores the exact timestamp a section was fetched
+    let fetchTimers = {};
 
+    // Added new colors for the new sections
     const colorConfig = {
         violet: { border: 'hover:border-violet-500/60', shadow: 'hover:shadow-[0_0_20px_rgba(139,92,246,0.15)]', icon: 'text-violet-500' },
         emerald: { border: 'hover:border-emerald-500/60', shadow: 'hover:shadow-[0_0_20px_rgba(16,185,129,0.15)]', icon: 'text-emerald-500' },
@@ -25,6 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
         cyan: { border: 'hover:border-cyan-400/60', shadow: 'hover:shadow-[0_0_20px_rgba(34,211,238,0.15)]', icon: 'text-cyan-400' },
         pink: { border: 'hover:border-pink-400/60', shadow: 'hover:shadow-[0_0_20px_rgba(244,114,182,0.15)]', icon: 'text-pink-400' },
         orange: { border: 'hover:border-orange-500/60', shadow: 'hover:shadow-[0_0_20px_rgba(249,115,22,0.15)]', icon: 'text-orange-500' },
+        teal: { border: 'hover:border-teal-500/60', shadow: 'hover:shadow-[0_0_20px_rgba(20,184,166,0.15)]', icon: 'text-teal-500' },
+        rose: { border: 'hover:border-rose-500/60', shadow: 'hover:shadow-[0_0_20px_rgba(244,63,94,0.15)]', icon: 'text-rose-500' },
+        indigo: { border: 'hover:border-indigo-500/60', shadow: 'hover:shadow-[0_0_20px_rgba(99,102,241,0.15)]', icon: 'text-indigo-500' },
         white: { border: 'hover:border-zinc-300/60', shadow: 'hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]', icon: 'text-zinc-100' }
     };
 
@@ -53,7 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return Math.floor(seconds) + "s ago";
     }
 
-    // Live update for "Last Fetched" text
     setInterval(() => {
         Object.keys(fetchTimers).forEach(type => {
             const el = document.getElementById(`time-${type}`);
@@ -64,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function saveToLocalStorage() { localStorage.setItem('devvault_saved_repos', JSON.stringify(savedRepos)); }
     function isSaved(repoId) { return savedRepos.some(r => r.id === repoId); }
 
-    // --- 2. API Fetching (Fixed Queries) ---
+    // --- 2. API Fetching ---
     async function fetchGitHubData(type, page = 1, searchQuery = '') {
         try {
             let url = '';
@@ -80,11 +79,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 case 'starred':
                     url = `https://api.github.com/search/repositories?q=stars:>50000&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
                     break;
+                case 'ai-ml':
+                    url = `https://api.github.com/search/repositories?q=${encodeURIComponent('topic:machine-learning OR topic:artificial-intelligence')}&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
+                    break;
+                case 'first-issues':
+                    url = `https://api.github.com/search/repositories?q=good-first-issues:>10&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
+                    break;
+                case 'cli-tools':
+                    url = `https://api.github.com/search/repositories?q=${encodeURIComponent('topic:cli OR topic:terminal')}&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
+                    break;
                 case 'explore-langs':
                     url = `https://api.github.com/search/repositories?q=${encodeURIComponent(searchQuery)}&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
                     break;
                 case 'apps':
-                    // Simplified safe query for GitHub API
                     url = `https://api.github.com/search/repositories?q=topic:app&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
                     break;
                 case 'websites':
@@ -104,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (token && token !== 'null' && token !== 'undefined') {
                 headers['Authorization'] = `Bearer ${token}`;
             } else if (type === 'my-repos') {
-                throw new Error("Unauthorized"); // Need token for own repos
+                throw new Error("Unauthorized");
             }
 
             const response = await fetch(url, { headers });
@@ -117,7 +124,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const data = await response.json();
-            // /user/repos returns array directly, search returns object with items
             return Array.isArray(data) ? data : (data.items || []);
         } catch (error) {
             return error.message;
@@ -233,11 +239,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 4. Navigation & View State Management (Persists on reload) ---
+    // --- 4. Navigation & View State Management ---
     const navBtns = document.querySelectorAll('.nav-btn');
     const views = document.querySelectorAll('.dashboard-view');
-
-    // Check localStorage for active view
     let activeViewId = localStorage.getItem('devvault_active_view') || 'view-saved';
 
     function switchToView(targetId, colorStr, iconName, btnElement) {
@@ -271,7 +275,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (activeIcon) activeIcon.className = `ph-fill ${iconName} text-lg text-${tailwindColor}`;
         }
 
-        // Profile populate logic
         if(targetId === 'view-profile') {
             const name = localStorage.getItem('devvault_user_name') || 'Guest Developer';
             const avatar = localStorage.getItem('devvault_user_avatar') || 'https://via.placeholder.com/150';
@@ -280,7 +283,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Attach click events
     navBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             const targetId = btn.getAttribute('data-target');
@@ -292,7 +294,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const stateKeyMap = {
                 'view-trending': 'trending', 'view-starred': 'starred',
                 'view-explore-langs': 'explore-langs', 'view-apps': 'apps',
-                'view-websites': 'websites', 'view-my-repos': 'my-repos'
+                'view-websites': 'websites', 'view-my-repos': 'my-repos',
+                'view-ai-ml': 'ai-ml', 'view-first-issues': 'first-issues', 'view-cli-tools': 'cli-tools'
             };
             const stateKey = stateKeyMap[targetId];
             if(stateKey && paginationState[stateKey].page === 1 && !fetchTimers[stateKey]) {
@@ -305,14 +308,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.refresh-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             const type = e.currentTarget.getAttribute('data-target');
-
-            // Map types to theme colors
             const themeMap = {
                 trending: 'emerald', starred: 'yellow', 'explore-langs': 'orange',
-                apps: 'cyan', websites: 'pink', search: 'white', 'my-repos': 'blue'
+                apps: 'cyan', websites: 'pink', search: 'white', 'my-repos': 'blue',
+                'ai-ml': 'teal', 'first-issues': 'rose', 'cli-tools': 'indigo'
             };
 
-            // Reset pagination and fetch fresh
             if(paginationState[type]) paginationState[type].page = 1;
             loadSectionData(type, themeMap[type] || 'white', false);
         });
@@ -356,7 +357,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const themeMap = {
                 trending: 'emerald', starred: 'yellow', 'explore-langs': 'orange',
-                apps: 'cyan', websites: 'pink', search: 'white', 'my-repos': 'blue'
+                apps: 'cyan', websites: 'pink', search: 'white', 'my-repos': 'blue',
+                'ai-ml': 'teal', 'first-issues': 'rose', 'cli-tools': 'indigo'
             };
 
             const originalText = e.target.textContent;
@@ -389,7 +391,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- INIT APP ---
     renderSavedRepos();
 
-    // Automatically click the button associated with the active view to load it on reload
     const activeBtn = document.querySelector(`.nav-btn[data-target="${activeViewId}"]`);
     if(activeBtn) {
         activeBtn.click();
