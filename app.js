@@ -5,15 +5,20 @@ document.addEventListener('DOMContentLoaded', () => {
     let savedRepos = JSON.parse(localStorage.getItem('devvault_saved_repos')) || [];
 
     let paginationState = {
-        search: { page: 1, query: '' }, trending: { page: 1 }, starred: { page: 1 },
+        search: { page: 1, query: '' },
+        trending: { page: 1 },
+        starred: { page: 1 },
         'explore-langs': { page: 1, query: 'language:python' },
-        apps: { page: 1 }, websites: { page: 1 }, 'my-repos': { page: 1 },
-        'ai-ml': { page: 1 }, 'first-issues': { page: 1 }, 'cli-tools': { page: 1 }
+        apps: { page: 1 },
+        websites: { page: 1 },
+        'my-repos': { page: 1 },
+        'ai-ml': { page: 1 },
+        'first-issues': { page: 1 },
+        'cli-tools': { page: 1 }
     };
 
     let fetchTimers = {};
 
-    // Added new colors for the new sections
     const colorConfig = {
         violet: { border: 'hover:border-violet-500/60', shadow: 'hover:shadow-[0_0_20px_rgba(139,92,246,0.15)]', icon: 'text-violet-500' },
         emerald: { border: 'hover:border-emerald-500/60', shadow: 'hover:shadow-[0_0_20px_rgba(16,185,129,0.15)]', icon: 'text-emerald-500' },
@@ -63,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function saveToLocalStorage() { localStorage.setItem('devvault_saved_repos', JSON.stringify(savedRepos)); }
     function isSaved(repoId) { return savedRepos.some(r => r.id === repoId); }
 
-    // --- 2. API Fetching ---
+    // --- 2. API Fetching (Direct, Valid GitHub Qualifiers) ---
     async function fetchGitHubData(type, page = 1, searchQuery = '') {
         try {
             let url = '';
@@ -80,13 +85,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     url = `https://api.github.com/search/repositories?q=stars:>50000&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
                     break;
                 case 'ai-ml':
-                    url = `https://api.github.com/search/repositories?q=${encodeURIComponent('topic:machine-learning OR topic:artificial-intelligence')}&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
+                    // Clean single-topic qualifier
+                    url = `https://api.github.com/search/repositories?q=topic:machine-learning&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
                     break;
                 case 'first-issues':
-                    url = `https://api.github.com/search/repositories?q=good-first-issues:>10&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
+                    url = `https://api.github.com/search/repositories?q=good-first-issues:>5&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
                     break;
                 case 'cli-tools':
-                    url = `https://api.github.com/search/repositories?q=${encodeURIComponent('topic:cli OR topic:terminal')}&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
+                    // Clean single-topic qualifier
+                    url = `https://api.github.com/search/repositories?q=topic:cli&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
                     break;
                 case 'explore-langs':
                     url = `https://api.github.com/search/repositories?q=${encodeURIComponent(searchQuery)}&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
@@ -130,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- 3. UI Rendering ---
+    // --- 3. UI Card Rendering ---
     function createRepoCardHTML(repo, themeName) {
         const theme = colorConfig[themeName] || colorConfig.white;
         const saved = isSaved(repo.id);
@@ -292,10 +299,15 @@ document.addEventListener('DOMContentLoaded', () => {
             switchToView(targetId, color, icon, btn);
 
             const stateKeyMap = {
-                'view-trending': 'trending', 'view-starred': 'starred',
-                'view-explore-langs': 'explore-langs', 'view-apps': 'apps',
-                'view-websites': 'websites', 'view-my-repos': 'my-repos',
-                'view-ai-ml': 'ai-ml', 'view-first-issues': 'first-issues', 'view-cli-tools': 'cli-tools'
+                'view-trending': 'trending',
+                'view-starred': 'starred',
+                'view-explore-langs': 'explore-langs',
+                'view-apps': 'apps',
+                'view-websites': 'websites',
+                'view-my-repos': 'my-repos',
+                'view-ai-ml': 'ai-ml',
+                'view-first-issues': 'first-issues',
+                'view-cli-tools': 'cli-tools'
             };
             const stateKey = stateKeyMap[targetId];
             if(stateKey && paginationState[stateKey].page === 1 && !fetchTimers[stateKey]) {
@@ -309,9 +321,16 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', (e) => {
             const type = e.currentTarget.getAttribute('data-target');
             const themeMap = {
-                trending: 'emerald', starred: 'yellow', 'explore-langs': 'orange',
-                apps: 'cyan', websites: 'pink', search: 'white', 'my-repos': 'blue',
-                'ai-ml': 'teal', 'first-issues': 'rose', 'cli-tools': 'indigo'
+                trending: 'emerald',
+                starred: 'yellow',
+                'explore-langs': 'orange',
+                apps: 'cyan',
+                websites: 'pink',
+                search: 'white',
+                'my-repos': 'blue',
+                'ai-ml': 'teal',
+                'first-issues': 'rose',
+                'cli-tools': 'indigo'
             };
 
             if(paginationState[type]) paginationState[type].page = 1;
@@ -356,9 +375,16 @@ document.addEventListener('DOMContentLoaded', () => {
             paginationState[type].page += 1;
 
             const themeMap = {
-                trending: 'emerald', starred: 'yellow', 'explore-langs': 'orange',
-                apps: 'cyan', websites: 'pink', search: 'white', 'my-repos': 'blue',
-                'ai-ml': 'teal', 'first-issues': 'rose', 'cli-tools': 'indigo'
+                trending: 'emerald',
+                starred: 'yellow',
+                'explore-langs': 'orange',
+                apps: 'cyan',
+                websites: 'pink',
+                search: 'white',
+                'my-repos': 'blue',
+                'ai-ml': 'teal',
+                'first-issues': 'rose',
+                'cli-tools': 'indigo'
             };
 
             const originalText = e.target.textContent;
