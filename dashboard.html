@@ -1,0 +1,167 @@
+<!-- DevVault is a secure, local-first GitHub repository and code snippet manager. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevVault | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#000000] text-zinc-300 font-sans min-h-screen flex">
+
+    <!-- Left Sidebar -->
+    <aside class="w-64 bg-[#09090b] border-r border-zinc-800 flex flex-col h-screen sticky top-0 shrink-0">
+        <div class="p-6 flex items-center space-x-3 mb-2">
+            <div class="w-8 h-8 rounded-lg bg-zinc-100 flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.15)]">
+                <i class="ph-bold ph-lightning text-black"></i>
+            </div>
+            <span class="text-lg font-bold text-zinc-100 tracking-wide">DevVault</span>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-1 overflow-y-auto custom-scrollbar pb-6">
+
+            <div class="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mb-2 mt-2 px-2">Core Vault</div>
+            <button data-target="view-saved" data-color="violet" data-icon="ph-bookmark-simple" class="nav-btn w-full flex items-center space-x-3 px-3 py-2 bg-[#121214] text-violet-500 rounded-lg border border-zinc-800 font-medium transition-colors group active-nav">
+                <i class="ph-fill ph-bookmark-simple text-lg text-violet-500"></i>
+                <span class="text-sm">Saved Repos</span>
+            </button>
+            <button data-target="view-trending" data-color="emerald" data-icon="ph-trend-up" class="nav-btn w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 hover:bg-[#121214] rounded-lg transition-colors group">
+                <i class="ph ph-trend-up text-lg group-hover:text-emerald-500 transition-colors"></i>
+                <span class="text-sm">Trending</span>
+            </button>
+            <button data-target="view-starred" data-color="yellow" data-icon="ph-star" class="nav-btn w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 hover:bg-[#121214] rounded-lg transition-colors group">
+                <i class="ph ph-star text-lg group-hover:text-yellow-500 transition-colors"></i>
+                <span class="text-sm">Most Starred</span>
+            </button>
+
+            <div class="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mb-2 mt-6 px-2">Explore Ecosystem</div>
+            <button data-target="view-explore-langs" data-color="blue" data-icon="ph-code-block" class="nav-btn w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 hover:bg-[#121214] rounded-lg transition-colors group">
+                <i class="ph ph-code-block text-lg group-hover:text-blue-500 transition-colors"></i>
+                <span class="text-sm">Languages & Tech</span>
+            </button>
+
+            <div class="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mb-2 mt-6 px-2">Showcases</div>
+            <button data-target="view-apps" data-color="cyan" data-icon="ph-device-mobile" class="nav-btn w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 hover:bg-[#121214] rounded-lg transition-colors group">
+                <i class="ph ph-device-mobile text-lg group-hover:text-cyan-400 transition-colors"></i>
+                <span class="text-sm">Top Apps</span>
+            </button>
+            <button data-target="view-websites" data-color="pink" data-icon="ph-globe" class="nav-btn w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 hover:bg-[#121214] rounded-lg transition-colors group">
+                <i class="ph ph-globe text-lg group-hover:text-pink-400 transition-colors"></i>
+                <span class="text-sm">Top Websites</span>
+            </button>
+        </nav>
+
+        <!-- Sidebar Footer Restored (Profile, Settings, Logout) -->
+        <div class="p-4 border-t border-zinc-800 space-y-1 shrink-0 bg-[#09090b]">
+            <button id="btn-profile" class="w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 transition-colors text-sm group rounded-lg hover:bg-[#121214]">
+                <i class="ph ph-user text-lg group-hover:text-violet-400"></i>
+                <span>Profile</span>
+            </button>
+            <button id="btn-settings" class="w-full flex items-center space-x-3 px-3 py-2 text-zinc-400 hover:text-zinc-100 transition-colors text-sm group rounded-lg hover:bg-[#121214]">
+                <i class="ph ph-gear text-lg group-hover:text-violet-400"></i>
+                <span>Settings</span>
+            </button>
+            <button id="btn-logout" class="w-full flex items-center space-x-3 px-3 py-2 text-red-500 hover:text-red-400 hover:bg-red-950/20 transition-colors text-sm mt-2 rounded-lg">
+                <i class="ph ph-sign-out text-lg"></i>
+                <span>Log Out</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 md:p-12 h-screen overflow-y-auto relative z-10" id="main-scroll-area">
+
+        <div class="max-w-5xl mx-auto mb-10">
+            <div class="relative flex items-center bg-[#09090b] border border-zinc-800 rounded-xl overflow-hidden shadow-lg focus-within:border-zinc-500/50 transition-all">
+                <i class="ph ph-magnifying-glass absolute left-4 text-zinc-500 text-xl"></i>
+                <input type="text" id="search-input" class="w-full bg-transparent py-3.5 pl-12 pr-16 text-zinc-200 focus:outline-none placeholder-zinc-600 text-sm" placeholder="Search GitHub repositories and hit Enter...">
+                <button id="search-shortcut" class="absolute right-3 flex space-x-1 hover:opacity-80 transition-opacity">
+                    <span class="bg-[#121214] text-xs font-sans font-bold text-zinc-400 px-2 py-1 rounded border border-zinc-700 shadow-inner">⌘</span>
+                    <span class="bg-[#121214] text-xs font-mono text-zinc-400 px-2 py-1 rounded border border-zinc-700 shadow-inner">K</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto">
+
+            <section id="view-saved" class="dashboard-view block">
+                <h2 class="text-xl font-bold text-zinc-100 flex items-center mb-6">
+                    <i class="ph-fill ph-bookmark-simple text-violet-500 mr-3 text-2xl"></i> Your Saved Repositories
+                </h2>
+                <div id="saved-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+            </section>
+
+            <section id="view-search" class="dashboard-view hidden">
+                <h2 class="text-xl font-bold text-zinc-100 flex items-center mb-6">
+                    <i class="ph-fill ph-magnifying-glass text-zinc-100 mr-3 text-2xl"></i> Search Results: <span id="search-query-display" class="ml-2 text-zinc-400 font-mono text-lg"></span>
+                </h2>
+                <div id="search-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                <div class="flex justify-center mt-8 hidden" id="search-load-more-wrapper">
+                    <button class="load-more-btn px-6 py-2.5 bg-[#121214] border border-zinc-700 rounded-lg text-zinc-300 hover:text-white transition-colors text-sm font-medium" data-target="search">View More Results</button>
+                </div>
+            </section>
+
+            <section id="view-trending" class="dashboard-view hidden">
+                <h2 class="text-xl font-bold text-zinc-100 flex items-center mb-6">
+                    <i class="ph-fill ph-trend-up text-emerald-500 mr-3 text-2xl"></i> Trending This Week
+                </h2>
+                <div id="trending-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                <div class="flex justify-center mt-8 hidden" id="trending-load-more-wrapper">
+                    <button class="load-more-btn px-6 py-2.5 bg-[#121214] border border-zinc-700 rounded-lg text-zinc-300 hover:text-white transition-colors text-sm font-medium" data-target="trending">Load More Trending</button>
+                </div>
+            </section>
+
+            <section id="view-starred" class="dashboard-view hidden">
+                <h2 class="text-xl font-bold text-zinc-100 flex items-center mb-6">
+                    <i class="ph-fill ph-star text-yellow-500 mr-3 text-2xl"></i> Global Most Starred
+                </h2>
+                <div id="starred-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                <div class="flex justify-center mt-8 hidden" id="starred-load-more-wrapper">
+                    <button class="load-more-btn px-6 py-2.5 bg-[#121214] border border-zinc-700 rounded-lg text-zinc-300 hover:text-white transition-colors text-sm font-medium" data-target="starred">Load More Starred</button>
+                </div>
+            </section>
+
+            <section id="view-explore-langs" class="dashboard-view hidden">
+                <h2 class="text-xl font-bold text-zinc-100 flex items-center mb-6">
+                    <i class="ph-fill ph-code-block text-blue-500 mr-3 text-2xl"></i> Explore by Tech Stack
+                </h2>
+                <div class="flex space-x-3 mb-8 overflow-x-auto pb-2 custom-scrollbar" id="lang-filters">
+                    <button class="lang-pill px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-blue-500/20 text-blue-400 border border-blue-500/50" data-query="language:python">Python</button>
+                    <button class="lang-pill px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-[#121214] text-zinc-400 border border-zinc-800 hover:text-zinc-200" data-query="language:javascript">JavaScript</button>
+                    <button class="lang-pill px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-[#121214] text-zinc-400 border border-zinc-800 hover:text-zinc-200" data-query="language:typescript">TypeScript</button>
+                    <button class="lang-pill px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-[#121214] text-zinc-400 border border-zinc-800 hover:text-zinc-200" data-query="language:rust">Rust</button>
+                    <button class="lang-pill px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-[#121214] text-zinc-400 border border-zinc-800 hover:text-zinc-200" data-query="language:go">Go</button>
+                </div>
+                <div id="explore-langs-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                <div class="flex justify-center mt-8 hidden" id="explore-langs-load-more-wrapper">
+                    <button class="load-more-btn px-6 py-2.5 bg-[#121214] border border-zinc-700 rounded-lg text-zinc-300 hover:text-white transition-colors text-sm font-medium" data-target="explore-langs">Load More Projects</button>
+                </div>
+            </section>
+
+            <section id="view-apps" class="dashboard-view hidden">
+                <h2 class="text-xl font-bold text-zinc-100 flex items-center mb-6">
+                    <i class="ph-fill ph-device-mobile text-cyan-400 mr-3 text-2xl"></i> Top Open Source Apps
+                </h2>
+                <div id="apps-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                <div class="flex justify-center mt-8 hidden" id="apps-load-more-wrapper">
+                    <button class="load-more-btn px-6 py-2.5 bg-[#121214] border border-zinc-700 rounded-lg text-zinc-300 hover:text-white transition-colors text-sm font-medium" data-target="apps">Load More Apps</button>
+                </div>
+            </section>
+
+            <section id="view-websites" class="dashboard-view hidden">
+                <h2 class="text-xl font-bold text-zinc-100 flex items-center mb-6">
+                    <i class="ph-fill ph-globe text-pink-400 mr-3 text-2xl"></i> Top Open Source Websites
+                </h2>
+                <div id="websites-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                <div class="flex justify-center mt-8 hidden" id="websites-load-more-wrapper">
+                    <button class="load-more-btn px-6 py-2.5 bg-[#121214] border border-zinc-700 rounded-lg text-zinc-300 hover:text-white transition-colors text-sm font-medium" data-target="websites">Load More Websites</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

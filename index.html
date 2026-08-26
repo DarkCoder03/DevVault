@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevVault | Secure Access Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 font-sans text-zinc-300">
+
+    <div class="max-w-[1000px] w-full bg-[#09090b] border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row shadow-[0_0_50px_rgba(139,92,246,0.05)]">
+
+        <div class="md:w-1/2 p-8 md:p-10 border-r border-zinc-800 flex flex-col relative bg-[#050505]">
+            <div class="flex items-center space-x-2 mb-8">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <span class="ml-4 font-mono text-xs text-zinc-500 tracking-wider">devvault@core:~</span>
+            </div>
+
+            <div id="terminal-logs" class="font-mono text-sm leading-8 text-zinc-400 flex-grow min-h-[220px]">
+                </div>
+
+            <div class="mt-8 pt-8 border-t border-zinc-800">
+                <div class="grid grid-cols-3 gap-4 mb-8">
+                    <div>
+                        <div class="text-2xl font-bold text-violet-400">12.4K+</div>
+                        <div class="text-[10px] uppercase tracking-widest text-zinc-500 mt-1">Repos Indexed</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-violet-400">3.2K+</div>
+                        <div class="text-[10px] uppercase tracking-widest text-zinc-500 mt-1">Snippets Secured</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-violet-400">850+</div>
+                        <div class="text-[10px] uppercase tracking-widest text-zinc-500 mt-1">Active Devs</div>
+                    </div>
+                </div>
+
+                <div class="border-l-2 border-violet-500/50 pl-4">
+                    <p class="text-sm italic text-zinc-500">"Code once. Access everywhere."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:w-1/2 p-8 md:p-12 bg-[#09090b] flex flex-col justify-center">
+
+            <div class="flex flex-col items-center justify-center mb-10 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-zinc-100 flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.15)] mb-6">
+                    <i class="ph-bold ph-lightning text-black text-3xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-zinc-100 mb-2">Welcome to DevVault</h1>
+                <p class="text-sm text-zinc-400 max-w-xs">Authenticate with your developer account to access your personalized workspace.</p>
+            </div>
+
+            <div id="auth-status" class="hidden mb-6 p-4 rounded-lg text-sm text-center font-medium border"></div>
+
+            <button id="github-login-btn" class="w-full flex items-center justify-center space-x-3 bg-zinc-100 text-black p-4 rounded-xl hover:bg-white transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)] group">
+                <i class="ph-fill ph-github-logo text-2xl group-hover:scale-110 transition-transform"></i>
+                <span class="font-bold text-base">Continue with GitHub</span>
+            </button>
+
+            <div class="mt-8 flex items-center justify-center space-x-2 text-zinc-600">
+                <i class="ph-fill ph-lock text-sm"></i>
+                <span class="text-xs uppercase tracking-widest font-semibold">Secured by Firebase</span>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="firebase-auth.js"></script>
+    <script src="auth-ui.js"></script> </body>
+</html>

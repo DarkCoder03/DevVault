@@ -1,0 +1,81 @@
+/* DevVault is a secure, local-first GitHub repository and code snippet manager. */
+
+body {
+    background-color: #000000;
+    /* Zoomed in background graph (increased size to 96px) */
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 96px 96px; /* Zoomed in */
+    background-position: center center;
+}
+
+/* Terminal Cursor Animation - Updated to Violet */
+.terminal-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background-color: #8b5cf6; /* violet-500 */
+    vertical-align: middle;
+    margin-left: 6px;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Checkbox Updated to Violet */
+.form-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #121214;
+    border: 1px solid #3f3f46;
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+}
+
+.form-checkbox:checked {
+    background-color: #8b5cf6; /* Primary Violet */
+    border-color: #8b5cf6;
+}
+
+.form-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid white; /* Contrast against violet */
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+input[type="password"] {
+    font-family: monospace;
+    letter-spacing: 0.2em;
+}
+input[type="password"]::placeholder {
+    letter-spacing: 0.2em;
+}
+input[type="email"], input[type="text"] {
+    letter-spacing: normal;
+}
+
+/* Custom Scrollbar for Sidebar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #27272a; /* zinc-800 */
+    border-radius: 4px;
+}
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+    background: #3f3f46; /* zinc-700 */
+}
