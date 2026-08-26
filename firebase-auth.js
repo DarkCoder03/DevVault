@@ -1,23 +1,23 @@
-// DevVault is a secure, local-first GitHub repository and code snippet manager.
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getAuth, signInWithPopup, GithubAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+import { getAuth, signInWithPopup, GithubAuthProvider } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 
-// TODO: Replace with your Firebase project configuration
+// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyBghh_432SY7YHcAy0D8p_9q9ZXmmKzUiw",
+    authDomain: "devvault001.firebaseapp.com",
+    projectId: "devvault001",
+    storageBucket: "devvault001.firebasestorage.app",
+    messagingSenderId: "517606315366",
+    appId: "1:517606315366:web:42ef09386abdeb713fa4a7"
 };
 
-// Initialize Firebase
+// Initialize Firebase & Auth
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GithubAuthProvider();
 
-// Request extra GitHub scopes (to read private repos if needed later)
+// Request extra GitHub scopes
 provider.addScope('repo');
 
 document.addEventListener('DOMContentLoaded', () => {
